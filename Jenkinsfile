@@ -1,14 +1,14 @@
 node {
-    stage('Preparation') {
-        catchError(buildResult: 'SUCCESS') {
-            sh 'docker stop samplerunning'
-            sh 'docker rm samplerunning'
-        }
+    stage('Checkout') {
+        checkout scm
     }
-    stage('Build') {
-        build 'BuildSampleApp'
+
+    stage('Build and deploy') {
+        sh 'bash ./sample-app.sh'
     }
-    stage('Results') {
-        build 'TestSampleApp'
+
+    stage('Test') {
+        sh 'sleep 5'
+        sh 'curl -s http://172.16.0.10:5050/ | grep "You are calling me from"'
     }
 }
